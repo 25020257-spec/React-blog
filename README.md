@@ -46,5 +46,4 @@ SPA-Single Page Application
 npm install
 npm run dev
 
-## Ảnh chụp màn hình
-(thêm ảnh sau khi làm xong)
+
