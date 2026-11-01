@@ -14,3 +14,5 @@
   * *Trả lời*: Hook là các tính năng dành cho Functional Component, có tên bắt đầu bằng từ khóa `use`[7][8].
 3. **Cú pháp** **useState** **trả về những phần tử nào?**[9]
   * *Trả lời*: Mảng gồm 2 phần tử: giá trị State hiện tại và hàm cập nhật State đó
+  ## Câu hỏi phỏng vấn**: 
+  Sự khác biệt cốt lõi giữa việc Ẩn/Hiện phần tử trong Vanilla JS/jQuery và trong React JS là gì?[1] *(Trả lời: JS/jQuery thay đổi trực tiếp thuộc tính CSS* *display* *, còn React dựa vào State để render hoặc tháo gỡ phần tử khỏi DOM)*, các component function  yêu cầu prop value not separate values; 
