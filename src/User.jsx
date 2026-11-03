@@ -1,4 +1,4 @@
-function User({ name }) {
+function User({ name = "Hello" }) {
     console.log(name)
     return (
         <>

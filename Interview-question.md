@@ -16,3 +16,16 @@
   * *Trả lời*: Mảng gồm 2 phần tử: giá trị State hiện tại và hàm cập nhật State đó
   ## Câu hỏi phỏng vấn**: 
   Sự khác biệt cốt lõi giữa việc Ẩn/Hiện phần tử trong Vanilla JS/jQuery và trong React JS là gì?[1] *(Trả lời: JS/jQuery thay đổi trực tiếp thuộc tính CSS* *display* *, còn React dựa vào State để render hoặc tháo gỡ phần tử khỏi DOM)*, các component function  yêu cầu prop value not separate values; 
+  ### Props in react js
+1. **Default Props là gì và được dùng trong trường hợp nào?**
+  * *Trả lời*: Dùng để cung cấp giá trị dự phòng khi Component con không nhận được dữ liệu truyền vào từ Component cha, tránh việc giao diện bị trống hoặc lỗi[2].
+2. **Prop** **children** **trong React là gì?**
+  * *Trả lời*: Là một prop đặc biệt được React tự động cung cấp để lấy toàn bộ đoạn mã HTML/JSX hoặc Component con được lồng giữa hai thẻ mở/đóng của Component cha[4][6].
+3. **Làm thế nào để truyền toàn bộ cấu trúc JSX vào một Component khác?**
+  * *Trả lời*: Bọc đoạn JSX đó bên trong thẻ Component và ở Component con chỉ cần hiển thị `{children}`[5][6].
+  * **Props trong React là gì và dùng để làm gì?**
+* *Trả lời*: Props là cơ chế truyền dữ liệu từ Component cha xuống Component con[1][2].
+* **Props ở Component con có thể chỉnh sửa trực tiếp (mutable) được không?**
+* *Trả lời*: Không. Props ở Component con là **chỉ đọc (read-only)**. Muốn thay đổi dữ liệu phải cập nhật State từ Component cha[1][16].
+* **Có thể truyền Hàm (Function) hoặc hàm** **setState** **qua Props không?**
+* *Trả lời*: Có. React cho phép truyền cả hàm xử lý hoặc hàm cập nhật State qua Props để Component con có thể giao tiếp ngược lại với Component cha[19].

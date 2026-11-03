@@ -1,10 +1,11 @@
-import { useState } from 'react';
-import User from './User.jsx'
+import Wrapper from './Wrapper.jsx'
 function App() {
-  const hello = ["diu", 'to', 'be']
+
   return (
     <>
-      <User name={hello} age={2} />
+      <Wrapper color="blue">
+        <h1>Manh Pro</h1>
+      </Wrapper>
     </>
 
 
