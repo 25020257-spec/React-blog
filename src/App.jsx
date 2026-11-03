@@ -1,13 +1,9 @@
 import { useState } from 'react';
-function Show({ count }) {
-  if (count > 0) { return <h2>So duong</h2> }
-  else if (count === 0) { return <h2>so bang khong</h2> }
-  else { return <h2>so am</h2> }
-}
+
 function App() {
   const [display, setDisplay] = useState(true)
   const [state, setState] = useState(true)
-  const [count, setCount] = useState(1);
+  const [count, setCount] = useState(-1);
 
   return (
 
@@ -18,7 +14,10 @@ function App() {
         setDisplay(!display);
         setState(!state)
       }}>{state ? "Hide" : "Show"}</button>
-      {Show({ count })}
+      {count < 0 ? <h1>So am</h1>
+        : count === 0 ? <h1>so bang khong</h1>
+          : count > 0 ? <h1>so lon hon khong </h1> : null
+      }
       <button onClick={() => setCount(count + 1)}>Up</button>
       <button onClick={() => { setCount(count - 1); console.log(count); }}>Down</button>
 
