@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { finalPrice, formatPrice } from "./Utils"
+
 function ProductCard({ product, onAdd }) {
     const [details, setDetail] = useState(true)
 
