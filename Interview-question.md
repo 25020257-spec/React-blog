@@ -42,3 +42,30 @@ It must be unique among siblings
 It must be stable: the same item always has the same key. Use an id from your data.
 Avoid Math.random(). It creates a new key every render, so React re-creates every item.
 Avoid the array index (key={index}) if the list can be deleted or reordered. It is fine only for a static list that never changes.
+### controller component
+### 1\. Khái niệm Controlled Component trong React
+
+* **Định nghĩa**: Một Component được gọi là **Controlled Component** khi nó chứa các trường nhập liệu (như ``) và giá trị của các trường này được kiểm soát, quản lý trực tiếp bằng **State trong React**
+* **Bản chất**: Giá trị hiển thị trong ô nhập liệu không do cây DOM quản lý độc lập mà luôn đồng bộ hoàn toàn với giá trị được lưu trữ trong State
+### 1\. Khái niệm Controlled Component trong React
+
+* **Định nghĩa**: Một Component được gọi là **Controlled Component** khi nó chứa các trường nhập liệu (như ``) và giá trị của các trường này được kiểm soát, quản lý trực tiếp bằng **State trong React**[1][2].
+* **Bản chất**: Giá trị hiển thị trong ô nhập liệu không do cây DOM quản lý độc lập mà luôn đồng bộ hoàn toàn với giá trị được lưu trữ trong State[2][3].
+
+---
+
+### 2\. Ba nguyên tắc hoạt động cốt lõi của Controlled Component
+
+Để một thẻ nhập liệu trở thành Controlled Component, cần tuân thủ 3 yếu tố[3]:
+
+1. **Lưu trữ bằng State**: Dùng `useState` để khởi tạo và lưu giữ dữ liệu nhập[3][4].
+2. **Xử lý qua sự kiện** **onChange**: Mọi thao tác gõ/thay đổi ký tự của người dùng được bắt thông qua `onChange` và cập nhật lại vào State qua `e.target.value`[3][5].
+3. **Ràng buộc thuộc tính** **value**: Gán thuộc tính `value` của thẻ `` bằng biến State tương ứng (ví dụ: `value={name}`
+
+---
+
+### 3\. Lợi ích của Controlled Component
+
+* **Nguồn dữ liệu đáng tin cậy duy nhất (Single Source of Truth)**: Dữ liệu của ô nhập liệu chỉ nằm ở một nơi duy nhất là State, giúp tránh xung đột dữ liệu giữa DOM và React[7][8].
+* **Xác thực dữ liệu tức thì (Validation &amp; Manipulation)**: Do nhận dữ liệu qua sự kiện `onChange`, lập trình viên có thể kiểm tra định dạng (email, độ dài mật khẩu, ký tự hợp lệ) ngay khi người dùng gõ mà không cần đợi bấm nút Submit[7][8].
+* **Cập nhật giao diện động (Dynamic Update)**: Khi State bị thay đổi từ bất kỳ đâu (ví dụ: bấm nút "Clear" để xóa sạch thông tin), giao diện trong ô nhập liệu sẽ lập tức được làm mới theo
