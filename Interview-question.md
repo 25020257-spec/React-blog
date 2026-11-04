@@ -22,10 +22,23 @@
 2. **Prop** **children** **trong React là gì?**
   * *Trả lời*: Là một prop đặc biệt được React tự động cung cấp để lấy toàn bộ đoạn mã HTML/JSX hoặc Component con được lồng giữa hai thẻ mở/đóng của Component cha[4][6].
 3. **Làm thế nào để truyền toàn bộ cấu trúc JSX vào một Component khác?**
-  * *Trả lời*: Bọc đoạn JSX đó bên trong thẻ Component và ở Component con chỉ cần hiển thị `{children}`[5][6].
+  * *Trả lời*: Bọc đoạn JSX đó bên trong thẻ Component và ở Component con chỉ cần hiển thị `{children}`
   * **Props trong React là gì và dùng để làm gì?**
-* *Trả lời*: Props là cơ chế truyền dữ liệu từ Component cha xuống Component con[1][2].
+* *Trả lời*: Props là cơ chế truyền dữ liệu từ Component cha xuống Component con
 * **Props ở Component con có thể chỉnh sửa trực tiếp (mutable) được không?**
-* *Trả lời*: Không. Props ở Component con là **chỉ đọc (read-only)**. Muốn thay đổi dữ liệu phải cập nhật State từ Component cha[1][16].
+* *Trả lời*: Không. Props ở Component con là **chỉ đọc (read-only)**. Muốn thay đổi dữ liệu phải cập nhật State từ Component cha
 * **Có thể truyền Hàm (Function) hoặc hàm** **setState** **qua Props không?**
-* *Trả lời*: Có. React cho phép truyền cả hàm xử lý hoặc hàm cập nhật State qua Props để Component con có thể giao tiếp ngược lại với Component cha[19].
+* *Trả lời*: Có. React cho phép truyền cả hàm xử lý hoặc hàm cập nhật State qua Props để Component con có thể giao tiếp ngược lại với Component cha
+###
+Why it matters
+
+Performance (hiệu năng): React updates only the changed items.
+Correct behavior: each item keeps its own state (trạng thái riêng, ví dụ nội dung ô nhập, nút đang bật/tắt). With wrong keys, the state can jump to the wrong item after you delete or reorder.
+No warning: without key, React shows a warning in the console.
+
+Rules for a good key
+
+It must be unique among siblings 
+It must be stable: the same item always has the same key. Use an id from your data.
+Avoid Math.random(). It creates a new key every render, so React re-creates every item.
+Avoid the array index (key={index}) if the list can be deleted or reordered. It is fine only for a static list that never changes.
