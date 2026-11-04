@@ -45,7 +45,7 @@ function App() {
           width: "400px"
 
         }}>
-          <h3>Name:<span style={{ color: "green" }}>{student.ten}</span></h3>
+          <h2>Name:<span style={{ color: "green" }}>{student.ten}</span></h2>
           <h2>Age:{student.tuoi}</h2>
           <h2>Gender:{student.gioi_tinh}</h2>
           <h2>Score:{student.diem}</h2>

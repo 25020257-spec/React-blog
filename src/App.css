@@ -1,16 +1,9 @@
 :root {
   background-color: bisque;
-  font-size: 35px;
+
 }
 
-h1 {
-  font-size: 60px;
-}
-
-img {
-  height: 500px;
-}
-
-#Infor {
-  display: flex
+#root {
+  display: flex;
+  flex-wrap: wrap;
 }
