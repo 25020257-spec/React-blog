@@ -69,3 +69,51 @@ Avoid the array index (key={index}) if the list can be deleted or reordered. It 
 * **Nguồn dữ liệu đáng tin cậy duy nhất (Single Source of Truth)**: Dữ liệu của ô nhập liệu chỉ nằm ở một nơi duy nhất là State, giúp tránh xung đột dữ liệu giữa DOM và React[7][8].
 * **Xác thực dữ liệu tức thì (Validation &amp; Manipulation)**: Do nhận dữ liệu qua sự kiện `onChange`, lập trình viên có thể kiểm tra định dạng (email, độ dài mật khẩu, ký tự hợp lệ) ngay khi người dùng gõ mà không cần đợi bấm nút Submit[7][8].
 * **Cập nhật giao diện động (Dynamic Update)**: Khi State bị thay đổi từ bất kỳ đâu (ví dụ: bấm nút "Clear" để xóa sạch thông tin), giao diện trong ô nhập liệu sẽ lập tức được làm mới theo
+### UseEffect and setIntervals
+1. setInterval là gì?
+Bản chất: Là một hàm có sẵn của JavaScript (không phải của riêng React), dùng để thực thi lặp đi lặp lại một đoạn code sau mỗi khoảng thời gian cố định (tính bằng mili-giây).
+
+Cú pháp: const timer = setInterval(callback, delay);
+
+Cách hoạt động: Chạy liên tục theo chu kỳ cho đến khi được chủ động dừng lại.
+
+2. useEffect là gì?
+Bản chất: Là một Hook có sẵn của React dùng để xử lý các tác vụ ngoại vi (side effects) như gọi API, kết nối WebSocket, hoặc quản lý vòng đời component.
+
+Cú pháp:
+
+JavaScript
+useEffect(() => {
+  // Code chạy ở đây
+  return () => {
+    // Cleanup function (dọn dẹp)
+  };
+}, [dependencies]);
+3. Mối quan hệ và Cách dùng chuẩn khi kết hợp setInterval trong React
+Vì sao phải dùng setInterval bên trong useEffect?
+
+Nếu để setInterval trực tiếp ở thân component, mỗi khi component render lại, một interval mới lại được sinh ra, gây quá tải.
+
+Dùng useEffect với mảng rỗng [] giúp setInterval chỉ được khởi tạo đúng 1 lần duy nhất khi component xuất hiện.
+4. 4 Điểm Cực Kỳ Quan Trọng Cần Nhớ (Key Takeaways)
+Luôn nhớ Cleanup (clearInterval):
+
+Phải trả về một hàm hủy interval trong useEffect để tránh rò rỉ bộ nhớ (memory leak) và lỗi chạy ngầm khi component đã biến mất.
+
+Quy tắc về Dependency Array ([]):
+
+Không có []: Chạy sau mọi lần render (rất dễ gây lỗi lặp vô tận nếu có interval).
+
+Có mảng rỗng []: Chỉ chạy đúng 1 lần duy nhất lúc component vừa xuất hiện.
+
+Có chứa biến [stateA]: Chạy lại mỗi khi biến stateA thay đổi.
+
+Tránh lỗi Stale Closure khi cập nhật State:
+
+Bên trong setInterval, khi cập nhật state dựa vào giá trị cũ, luôn dùng hàm callback setCount(prev => prev + 1) thay vì setCount(count + 1) để tránh bị kẹt giá trị cũ.
+
+Hiệu ứng "Vạ lây" Re-render:
+
+Khi một state trong component thay đổi, toàn bộ hàm component đó và tất cả các component con nằm bên trong nó sẽ bị gọi chạy lại từ đầu (re-render).
+
+Component nào không nằm bên trong phần return của component đang đổi state thì hoàn toàn vô sự, không bị ảnh hưởng.

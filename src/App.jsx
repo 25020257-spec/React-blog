@@ -1,26 +1,20 @@
 import { useState } from "react"
 import "./App.css"
+import Clock from "./Clock.jsx"
 function App() {
-  const [skills, setSkill] = useState([])
-  const Check = (event) => {
-    if (event.target.checked) {
-      setSkill([...skills, event.target.value])
-    }
-    else { setSkill(skills.filter((item) => item != event.target.value)) }
-  }
+  const [color, setColor] = useState("green")
+
   return (
     <>
-      <input type="checkbox" onChange={Check} id="phd" value="PHD" />
-      <label htmlFor="phd">PHD</label>
-      <br />
-      <br />
-      <input type="checkbox" onChange={Check} id="node" value="Node" />
-      <label htmlFor="node">Node</label>
-      <br />
-      <br />
-      <input type="checkbox" onChange={Check} id="js" value="JS" />
-      <label htmlFor="js">JS</label>
-      <h3>{skills}</h3>
+      <h1>Digital Clock</h1>
+      <select onChange={(event) => setColor(event.target.value)} >
+        <option value="red">Red</option>
+        <option value="blue">Blue</option>
+        <option value="green">Green</option>
+
+      </select >
+      <Clock color={color} />
+
     </>
 
 
