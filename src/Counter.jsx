@@ -1,15 +1,15 @@
-import { useState } from "react"
-function Counter() {
-    const [counter, setCounter] = useState(1)
-    const [counter1, decreaseCounter] = useState(2)
+import { useEffect } from "react"
+
+function Counter({ count, data }) {
+    useEffect(() => { console.log("mounting") }, [])
+    useEffect(() => { console.log("updating") }, [count])
+    useEffect(() => { return () => { console.log("unmounting") } }, [])
     return (
 
-        <>
-            <h1>Counter:{counter}</h1>
-            <button onClick={() => { setCounter(counter + 1) }}></button>
-            <h1>Counter1:{counter1}</h1>
-            <button onClick={() => { decreaseCounter(counter1 - 1) }}></button>
-        </>
+        <div>
+            Counter:{count}
+            data:{data}
+        </div>
     )
 
 }
